@@ -21,6 +21,7 @@ describe("resolveOverviewLayout", () => {
       "stats",
       "quickAdd",
       "recentlyAdded",
+      "recentlyAddedSets",
       "wishlist",
     ]);
     expect(layout[1].hidden).toBe(true);
@@ -34,13 +35,15 @@ describe("resolveOverviewLayout", () => {
       { key: "wishlist", hidden: true },
     ]);
 
-    // quickAdd and recentlyAdded follow stats by default; needsAttention follows wishlist.
+    // quickAdd and the Recently added rows follow stats by default; needsAttention follows
+    // wishlist.
     expect(layout.map((section) => section.key)).toEqual([
       "wishlist",
       "needsAttention",
       "stats",
       "quickAdd",
       "recentlyAdded",
+      "recentlyAddedSets",
     ]);
     expect(layout[0].hidden).toBe(false);
   });

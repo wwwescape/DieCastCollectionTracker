@@ -6,9 +6,11 @@ from app.models.car_set import CarSet
 from app.models.lookups import Manufacturer, VehicleType
 from app.repositories import tag_repository
 from app.schemas.car import car_from_orm
+from app.schemas.car_set import set_from_orm
 from app.schemas.dashboard import DashboardStats, ManufacturerStat, VehicleTypeStat
+from app.services import set_service
 
-# The Overview's Recently added row: enough to fill a couple of pages at the smallest card size,
+# The Overview's Recently added rows (vehicles and sets): enough to fill a couple of pages at the smallest card size,
 # the same as its Wishlist row (PREVIEW in frontend/pages/OverviewPage.tsx).
 RECENTLY_ADDED_COUNT = 12
 
@@ -66,6 +68,8 @@ def get_dashboard_stats(db: Session) -> DashboardStats:
     )
     tags = tag_repository.list_tags_for_cars(db, [car.id for car in recent_cars])
     recently_added = [car_from_orm(car, tags[car.id]) for car in recent_cars]
+    recent_sets = set_service.list_sets(db, sort="createdAt", order="desc")[:RECENTLY_ADDED_COUNT]
+    recently_added_sets = [set_from_orm(car_set) for car_set in recent_sets]
 
     return DashboardStats(
         total_cars=total_cars,
@@ -78,4 +82,5 @@ def get_dashboard_stats(db: Session) -> DashboardStats:
         by_manufacturer=by_manufacturer,
         by_vehicle_type=by_vehicle_type,
         recently_added=recently_added,
+        recently_added_sets=recently_added_sets,
     )

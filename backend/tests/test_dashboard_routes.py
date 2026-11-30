@@ -16,6 +16,7 @@ def test_dashboard_empty_db(auth_client):
     assert body["byManufacturer"] == []
     assert body["byVehicleType"] == []
     assert body["recentlyAdded"] == []
+    assert body["recentlyAddedSets"] == []
 
 
 def test_dashboard_counts(auth_client):
@@ -74,4 +75,17 @@ def test_dashboard_recently_added(auth_client):
     # Only the 12 most-recently-added cars are returned
     assert len(body["recentlyAdded"]) == 12
     names = {c["name"] for c in body["recentlyAdded"]}
+    assert len(names) == 12
+
+
+def test_dashboard_recently_added_sets(auth_client):
+    for i in range(14):
+        auth_client.post("/api/sets", json={"name": f"Set {i}", "manufacturer": "HW"})
+
+    response = auth_client.get("/api/dashboard")
+
+    body = response.json()
+    # Only the 12 most-recently-added sets are returned, like the vehicles
+    assert len(body["recentlyAddedSets"]) == 12
+    names = {s["name"] for s in body["recentlyAddedSets"]}
     assert len(names) == 12

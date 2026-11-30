@@ -64,7 +64,7 @@
 - **Your own lookup lists** — manufacturers, series, vehicle types, and colors grow as you type,
   and can be managed in Settings → Lookups.
 - **Customizable Overview** — reorder or hide its sections (summary tiles, quick add, recently
-  added, wishlist, needs attention); the layout is saved on your account.
+  added vehicles, recently added sets, wishlist, needs attention); the layout is saved on your account.
 - **Insights** — vehicle and set counts, collection value, stats by manufacturer and vehicle type,
   plus recently added vehicles.
 - **Share links** — read-only links to your vehicles and sets for people without an account,

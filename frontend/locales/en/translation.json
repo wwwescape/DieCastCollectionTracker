@@ -521,7 +521,6 @@
       "collectionValue": "Collection value",
       "byManufacturer": "By manufacturer",
       "byVehicleType": "By vehicle type",
-      "recentlyAdded": "Recently added",
       "noData": "No data yet.",
       "totalVehicles": "Total vehicles",
       "noVehicles": "No vehicles yet."
@@ -705,6 +704,8 @@
     "quickAdd": "Quick add",
     "wishlist": "Wishlist",
     "viewAll": "View all",
+    "recentlyAddedVehicles": "Recently added vehicles",
+    "recentlyAddedSets": "Recently added sets",
     "needsAttention": "Needs attention",
     "pieces_one": "{{count}} piece owned",
     "pieces_other": "{{count}} pieces owned",
@@ -726,7 +727,7 @@
       "saveError": "Couldn't save the Overview layout. Please try again.",
       "allHidden": "Every section is hidden. Use Customize to show some again.",
       "cardSizeHeading": "Cards",
-      "cardSizeDescription": "How big the cards in Recently added and Wishlist are. Each row shows as many as fit, the same number as the list pages at that size. Saved in this browser.",
+      "cardSizeDescription": "How big the cards in the Recently added rows and Wishlist are. Each row shows as many as fit, the same number as the list pages at that size. Saved in this browser.",
       "sectionsHeading": "Sections"
     }
   },

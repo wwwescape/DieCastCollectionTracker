@@ -1,5 +1,5 @@
 import { apiClient } from "./client";
-import type { Car } from "./types";
+import type { Car, CarSet } from "./types";
 
 export interface ManufacturerStat {
   manufacturerName: string;
@@ -22,6 +22,7 @@ export interface DashboardStats {
   byManufacturer: ManufacturerStat[];
   byVehicleType: VehicleTypeStat[];
   recentlyAdded: Car[];
+  recentlyAddedSets: CarSet[];
 }
 
 export async function getDashboardStats(): Promise<DashboardStats> {

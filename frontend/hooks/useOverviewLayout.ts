@@ -10,6 +10,7 @@ export const OVERVIEW_SECTION_KEYS = [
   "stats",
   "quickAdd",
   "recentlyAdded",
+  "recentlyAddedSets",
   "wishlist",
   "needsAttention",
 ] as const;

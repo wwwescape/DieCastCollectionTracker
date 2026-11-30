@@ -52,6 +52,7 @@ const STATS = {
   byManufacturer: [],
   byVehicleType: [],
   recentlyAdded: [],
+  recentlyAddedSets: [],
 };
 
 function renderAt(path: string) {

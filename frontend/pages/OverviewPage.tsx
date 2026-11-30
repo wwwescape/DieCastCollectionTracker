@@ -38,8 +38,8 @@ const OverviewPage = () => {
   const { data: sets = [] } = useSetList();
   const { data: stats } = useDashboard();
   const { layout, save } = useOverviewLayout();
-  // The card size of the rows of cards (Recently added, Wishlist): per browser, like the list
-  // pages' card sizes, while the layout is saved on the account.
+  // The card size of the rows of cards (Recently added vehicles and sets, Wishlist): per
+  // browser, like the list pages' card sizes, while the layout is saved on the account.
   const [cardSize, setCardSize] = useLocalPreference("overview.cardSize", CARD_SIZE_DEFAULT);
   const [customizing, setCustomizing] = useState(false);
 
@@ -50,6 +50,16 @@ const OverviewPage = () => {
 
   const showWishlist = () => navigate("/collection/vehicles", { state: { wishlist: true } });
 
+  // The "View all" link at the end of a row's heading.
+  const viewAll = (onClick: () => void) => (
+    <ButtonBase
+      onClick={onClick}
+      sx={{ fontSize: 13, color: "primary.main", px: 1, borderRadius: 1 }}
+    >
+      {t("overview.viewAll")}
+    </ButtonBase>
+  );
+
   const quickAdd = [
     { label: t("overview.addVehicle"), to: "/collection/vehicles/add" },
     { label: t("overview.addSet"), to: "/collection/sets/add" },
@@ -58,7 +68,8 @@ const OverviewPage = () => {
   const labels: Record<OverviewSectionKey, string> = {
     stats: t("overview.customize.stats"),
     quickAdd: t("overview.quickAdd"),
-    recentlyAdded: t("insights.stats.recentlyAdded"),
+    recentlyAdded: t("overview.recentlyAddedVehicles"),
+    recentlyAddedSets: t("overview.recentlyAddedSets"),
     wishlist: t("overview.wishlist"),
     needsAttention: t("overview.needsAttention"),
   };
@@ -119,8 +130,9 @@ const OverviewPage = () => {
     ),
     recentlyAdded: stats?.recentlyAdded.length ? (
       <PagedStrip
-        title={t("insights.stats.recentlyAdded")}
+        title={labels.recentlyAdded}
         cardSize={cardSize}
+        action={viewAll(() => navigate("/collection/vehicles"))}
         items={stats.recentlyAdded.slice(0, PREVIEW).map((car) => ({
           key: car.id,
           to: `/collection/vehicles/${car.id}`,
@@ -131,18 +143,26 @@ const OverviewPage = () => {
         }))}
       />
     ) : null,
+    recentlyAddedSets: stats?.recentlyAddedSets.length ? (
+      <PagedStrip
+        title={labels.recentlyAddedSets}
+        cardSize={cardSize}
+        action={viewAll(() => navigate("/collection/sets"))}
+        items={stats.recentlyAddedSets.slice(0, PREVIEW).map((set) => ({
+          key: set.id,
+          to: `/collection/sets/${set.id}`,
+          photo: resolveThumbnailUrl(set.photo),
+          title: set.name,
+          subtitle: [set.manufacturerName, set.year].filter(Boolean).join(" · "),
+          status: set.status,
+        }))}
+      />
+    ) : null,
     wishlist: wishlist.length ? (
       <PagedStrip
         title={t("overview.wishlist")}
         cardSize={cardSize}
-        action={
-          <ButtonBase
-            onClick={showWishlist}
-            sx={{ fontSize: 13, color: "primary.main", px: 1, borderRadius: 1 }}
-          >
-            {t("overview.viewAll")}
-          </ButtonBase>
-        }
+        action={viewAll(showWishlist)}
         items={wishlist.slice(0, PREVIEW).map((item) => ({
           key: `${"setType" in item ? "s" : "v"}${item.id}`,
           to: `/collection/${"setType" in item ? "sets" : "vehicles"}/${item.id}`,

@@ -1,5 +1,6 @@
 from app.schemas.base import CamelModel
 from app.schemas.car import CarResponse
+from app.schemas.car_set import SetResponse
 
 
 class ManufacturerStat(CamelModel):
@@ -24,3 +25,4 @@ class DashboardStats(CamelModel):
     by_manufacturer: list[ManufacturerStat]
     by_vehicle_type: list[VehicleTypeStat]
     recently_added: list[CarResponse]
+    recently_added_sets: list[SetResponse]

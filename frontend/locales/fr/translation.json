@@ -521,7 +521,6 @@
       "collectionValue": "Valeur de la collection",
       "byManufacturer": "Par fabricant",
       "byVehicleType": "Par type de véhicule",
-      "recentlyAdded": "Ajouts récents",
       "noData": "Pas encore de données.",
       "totalVehicles": "Véhicules au total",
       "noVehicles": "Pas encore de véhicules."
@@ -705,6 +704,8 @@
     "quickAdd": "Ajout rapide",
     "wishlist": "Liste de souhaits",
     "viewAll": "Tout voir",
+    "recentlyAddedVehicles": "Véhicules ajoutés récemment",
+    "recentlyAddedSets": "Coffrets ajoutés récemment",
     "needsAttention": "À compléter",
     "pieces_one": "{{count}} pièce",
     "pieces_other": "{{count}} pièces",
@@ -726,7 +727,7 @@
       "saveError": "Impossible d'enregistrer la disposition de l'aperçu. Réessayez.",
       "allHidden": "Toutes les sections sont masquées. Utilisez Personnaliser pour en afficher.",
       "cardSizeHeading": "Cartes",
-      "cardSizeDescription": "La taille des cartes de Ajouts récents et Liste de souhaits. Chaque rangée en affiche autant qu'il en tient, le même nombre que les pages de listes à cette taille. Enregistré dans ce navigateur.",
+      "cardSizeDescription": "La taille des cartes des rangées d'ajouts récents et de la Liste de souhaits. Chaque rangée en affiche autant qu'il en tient, le même nombre que les pages de listes à cette taille. Enregistré dans ce navigateur.",
       "sectionsHeading": "Sections"
     }
   },
