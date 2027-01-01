@@ -87,8 +87,8 @@ interface SidebarProps {
   onNavigate?: () => void;
 }
 
-// The app's one navigation surface: grouped sections, sub-pages that
-// appear under their parent while you're inside it, and a quiet footer with the version.
+// The app's one navigation surface: grouped sections, every sub-page always listed under
+// its parent, and a quiet footer with the version.
 const Sidebar = ({ onNavigate }: SidebarProps) => {
   const { t } = useTranslation();
   const { pathname } = useLocation();
@@ -151,33 +151,28 @@ const Sidebar = ({ onNavigate }: SidebarProps) => {
             >
               {t(group.labelKey)}
             </Typography>
-            {group.items.map((item) => {
-              const inside = isPathWithin(pathname, item.to) && item.to !== "/";
-              return (
-                <Box key={item.to}>
+            {group.items.map((item) => (
+              <Box key={item.to}>
+                <NavLink
+                  to={item.to}
+                  label={t(item.labelKey)}
+                  icon={item.icon}
+                  selected={isActive(item)}
+                  count={item.count ? counts[item.count] : undefined}
+                  onNavigate={onNavigate}
+                />
+                {item.subItems?.map((sub) => (
                   <NavLink
-                    to={item.to}
-                    label={t(item.labelKey)}
-                    icon={item.icon}
-                    selected={isActive(item)}
-                    count={item.count ? counts[item.count] : undefined}
+                    key={sub.to}
+                    to={sub.to}
+                    label={t(sub.labelKey)}
+                    selected={isPathWithin(pathname, sub.to)}
+                    sub
                     onNavigate={onNavigate}
                   />
-                  {inside
-                    ? item.subItems?.map((sub) => (
-                        <NavLink
-                          key={sub.to}
-                          to={sub.to}
-                          label={t(sub.labelKey)}
-                          selected={isPathWithin(pathname, sub.to)}
-                          sub
-                          onNavigate={onNavigate}
-                        />
-                      ))
-                    : null}
-                </Box>
-              );
-            })}
+                ))}
+              </Box>
+            ))}
           </Box>
         ))}
       </Box>

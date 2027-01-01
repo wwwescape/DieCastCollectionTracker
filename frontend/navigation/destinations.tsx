@@ -21,7 +21,7 @@ export interface NavDestination {
   to: string;
   labelKey: string;
   icon: ReactNode;
-  // Shown under the destination while you're inside it, e.g. Vehicles → Add Vehicle.
+  // Always listed under the destination, e.g. Vehicles → Add Vehicle.
   subItems?: NavSubDestination[];
   // Which collection count the sidebar shows beside it.
   count?: "vehicles" | "sets";

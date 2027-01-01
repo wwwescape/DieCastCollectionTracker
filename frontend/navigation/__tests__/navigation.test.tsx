@@ -38,13 +38,14 @@ describe("Sidebar", () => {
     );
   }
 
-  it("highlights the section you're in and shows its sub-pages", () => {
+  it("highlights the section you're in and shows every section's sub-pages", () => {
     renderAt("/collection/sets/4/edit");
 
     expect(screen.getByRole("link", { name: /^Sets/ })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("link", { name: /^Vehicles/ })).not.toHaveAttribute("aria-current");
     expect(screen.getByRole("link", { name: "Add set" })).not.toHaveAttribute("aria-current");
-    expect(screen.queryByRole("link", { name: "Add vehicle" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Add vehicle" })).not.toHaveAttribute("aria-current");
+    expect(screen.getByRole("link", { name: "Lookups" })).not.toHaveAttribute("aria-current");
   });
 
   it("highlights a sub-page instead of its parent", () => {
