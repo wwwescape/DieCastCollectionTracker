@@ -82,6 +82,8 @@
   logo's blue by default), and responsive navigation for phone, tablet, and desktop.
 - **About and update check** — version, links and credits, plus a notice in the top bar when a
   newer release is out on GitHub.
+- **What's New** — after an upgrade, the release notes of every version you haven't seen yet,
+  shown once per account.
 - **Single admin, self-hosted** — no public registration, no multi-tenancy.
 
 ## Installation

@@ -15,6 +15,7 @@ import useMediaQuery from "@mui/material/useMediaQuery";
 import OfflineStatusIndicator from "./components/OfflineStatusIndicator";
 import Toasts from "./components/Toasts";
 import UpdateAvailableChip from "./components/UpdateAvailableChip";
+import WhatsNew from "./components/WhatsNew";
 import { useLogout } from "./hooks/useAuth";
 import GlobalSearch from "./navigation/GlobalSearch";
 import Sidebar, { HEADER_HEIGHT, SIDEBAR_WIDTH } from "./navigation/Sidebar";
@@ -154,6 +155,7 @@ const AppShell = () => {
       </Box>
 
       <Toasts />
+      <WhatsNew />
     </Box>
   );
 };

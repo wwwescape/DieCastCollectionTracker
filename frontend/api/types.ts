@@ -179,3 +179,22 @@ export interface VersionInfo {
   updateAvailable: boolean;
   releaseUrl: string | null;
 }
+
+export interface WhatsNewRelease {
+  version: string;
+  name: string;
+  // The release notes, as GitHub Markdown.
+  body: string;
+  url: string;
+  publishedAt: string | null;
+}
+
+// The release notes not seen since upgrading; empty releases (and notesUnavailable false)
+// means there's nothing to show.
+export interface WhatsNewInfo {
+  currentVersion: string;
+  releases: WhatsNewRelease[];
+  // GitHub couldn't be reached: show a link to releaseUrl instead of the notes.
+  notesUnavailable: boolean;
+  releaseUrl: string;
+}

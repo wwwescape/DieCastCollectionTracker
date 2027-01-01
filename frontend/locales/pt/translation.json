@@ -511,6 +511,14 @@
     "trademarks": "Hot Wheels, Matchbox e Majorette são marcas comerciais dos respetivos proprietários. Esta aplicação não é afiliada a eles nem tem o seu apoio.",
     "buyMeACoffeeAlt": "Buy Me A Coffee"
   },
+  "whatsNew": {
+    "title": "Novidades",
+    "updatedTo": "O DieCastCollectionTracker foi atualizado para a v{{version}}.",
+    "viewOnGithub": "Ver no GitHub",
+    "gotIt": "Entendi",
+    "notesUnavailable": "Não foi possível carregar as notas da versão agora.",
+    "openReleaseNotes": "Leia-as no GitHub"
+  },
   "insights": {
     "stats": {
       "piecesOwned": "Peças possuídas",

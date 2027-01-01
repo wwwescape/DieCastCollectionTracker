@@ -1,6 +1,6 @@
 import { useRef } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { getVersion } from "../api/version";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { getVersion, getWhatsNew, markWhatsNewSeen } from "../api/version";
 
 // Ported from VideoGameTrackarr. Changes at most once per release, so a long staleTime just
 // avoids refetching on every remount/focus.
@@ -27,4 +27,34 @@ export function useVersion() {
   };
 
   return { ...query, checkForUpdates };
+}
+
+// Asked once per app load: the answer only changes with an upgrade (which reloads the app)
+// or when it's marked seen (which clears it below). Never saved to the offline
+// cache: with no expiry, a browser would reuse the last "nothing new" answer after an upgrade
+// instead of asking again.
+export function useWhatsNew() {
+  return useQuery({
+    queryKey: ["whatsNew"],
+    queryFn: getWhatsNew,
+    staleTime: Infinity,
+    retry: false,
+    meta: { persist: false },
+  });
+}
+
+export function useMarkWhatsNewSeen() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: markWhatsNewSeen,
+    // Before the request, so the popup closes even if the server can't be reached; it then
+    // shows again on the next load.
+    onMutate: () => {
+      queryClient.setQueryData(
+        ["whatsNew"],
+        (current: Awaited<ReturnType<typeof getWhatsNew>> | undefined) =>
+          current ? { ...current, releases: [], notesUnavailable: false } : current
+      );
+    },
+  });
 }
